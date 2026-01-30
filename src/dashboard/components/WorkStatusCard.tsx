@@ -66,7 +66,7 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
         />
       </div>
       {profile.lastUpdatedAt && (
-        <p className="mt-2 text-xs text-gray-400">
+        <p className="mt-4 text-xs text-gray-400">
           Last updated:{" "}
           {new Date(profile.lastUpdatedAt).toLocaleString(undefined, {
             hour: "2-digit",
@@ -77,7 +77,7 @@ export const WorkStatusCard = ({ className = "" }: { className?: string }) => {
         </p>
       )}
       {profile.workStatus === "not_looking" && (
-        <p className="mt-3 text-sm text-gray-500">
+        <p className="mt-4 text-sm text-gray-500">
           While paused, you won’t receive new job matches or emails.
         </p>
       )}
