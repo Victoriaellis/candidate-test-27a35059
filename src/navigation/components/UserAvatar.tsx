@@ -2,13 +2,15 @@ import { useSelector, useDispatch } from "react-redux";
 import { NavRootState, NavDispatch } from "../store";
 import { updateWorkStatus } from "../store/userSlice";
 import { WorkStatus } from "../../shared/types";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { emit } from "../../shared/event-bus";
 
 export const UserAvatar = () => {
   const { profile } = useSelector((state: NavRootState) => state.user);
   const dispatch = useDispatch<NavDispatch>();
   const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  const containerRef = useRef<HTMLDivElement>(null);
 
   const statusLabels: Record<WorkStatus, string> = {
     looking: "Currently looking for work",
@@ -25,11 +27,30 @@ export const UserAvatar = () => {
     setDropdownOpen(false);
   };
 
+  useEffect(() => {
+    if (!dropdownOpen) return;
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setDropdownOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [dropdownOpen]);
+
   return (
-    <div className="relative">
+    <div className="relative" ref={containerRef}>
       <div
         className="flex items-center gap-3 cursor-pointer"
-        onClick={() => setDropdownOpen(!dropdownOpen)}
+        onClick={() => setDropdownOpen((open) => !open)}
       >
         <img
           src={profile.avatar}
