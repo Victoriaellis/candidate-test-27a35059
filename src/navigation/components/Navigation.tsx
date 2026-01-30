@@ -1,5 +1,8 @@
 import { Link } from "react-router-dom";
 import { UserAvatar } from "./UserAvatar";
+import { useDispatch } from "react-redux";
+import { useEffect } from "react";
+import { registerWorkStatusSync } from "../store/register-work-status-sync";
 
 // Helper function to dispatch navigation events
 const dispatchNavEvent = (path: string) => {
@@ -16,6 +19,13 @@ export const Navigation = () => {
     // Dispatch the event without preventing default behavior
     dispatchNavEvent(path);
   };
+
+  const dispatch = useDispatch();
+
+  useEffect(() => {
+    const unsubscribe = registerWorkStatusSync(dispatch);
+    return unsubscribe;
+  }, [dispatch]);
 
   return (
     <div className="flex flex-col h-full">

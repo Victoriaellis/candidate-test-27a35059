@@ -16,6 +16,7 @@ export const userSlice = createSlice({
   reducers: {
     updateWorkStatus: (state, action: PayloadAction<WorkStatus>) => {
       state.profile.workStatus = action.payload;
+      state.profile.lastUpdatedAt = new Date().toISOString();
     },
   },
 });

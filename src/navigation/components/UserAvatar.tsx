@@ -3,6 +3,7 @@ import { NavRootState, NavDispatch } from "../store";
 import { updateWorkStatus } from "../store/userSlice";
 import { WorkStatus } from "../../shared/types";
 import { useState } from "react";
+import { emit } from "../../shared/event-bus";
 
 export const UserAvatar = () => {
   const { profile } = useSelector((state: NavRootState) => state.user);
@@ -17,6 +18,10 @@ export const UserAvatar = () => {
 
   const handleStatusChange = (status: WorkStatus) => {
     dispatch(updateWorkStatus(status));
+    emit("freelancer.workStatusUpdated", {
+      id: profile.id,
+      workStatus: status,
+    });
     setDropdownOpen(false);
   };
 
@@ -40,7 +45,7 @@ export const UserAvatar = () => {
       </div>
 
       {dropdownOpen && (
-        <div className="absolute top-full mt-2 right-0 bg-white shadow-lg rounded-md p-4 w-64 z-10 border border-gray-200">
+        <div className="absolute bottom-full left-0 bg-white shadow-lg rounded-md p-4 w-64 z-10 border border-gray-200">
           <h4 className="text-sm font-medium text-gray-700 mb-2">
             Update your work status:
           </h4>
